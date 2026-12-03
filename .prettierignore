@@ -1,0 +1,6 @@
+dist/
+coverage/
+package-lock.json
+# Owner-maintained handoff docs keep their hand-written formatting.
+PROJECT.md
+CLAUDE.md

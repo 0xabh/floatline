@@ -1,0 +1,45 @@
+{
+  "name": "@0xabh/floatline",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Non-custodial operations layer that lets AI agents manage a treasury's tokenised T-bill positions. Never signs, never holds funds.",
+  "license": "MIT",
+  "author": "Abhishek Yadav",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0xabh/floatline.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run --project unit --project e2e",
+    "test:fork": "vitest run --project fork --passWithNoTests",
+    "build": "tsc -p tsconfig.build.json",
+    "secrets": "node scripts/check-secrets.ts",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run test:fork && npm run build && npm run secrets",
+    "prepare": "git config core.hooksPath .githooks"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.4",
+    "eslint": "10.16.0",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}
