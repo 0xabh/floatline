@@ -5,9 +5,9 @@
 | | |
 |---|---|
 | Owner | Abhishek Yadav (GitHub `0xabh`) |
-| Repo | `github.com/0xabh/floatline` (public, MIT). Not created yet: this is milestone M0. |
+| Repo | `github.com/0xabh/floatline` (public, MIT). Created 2026-12-04 (M0). |
 | Package | `@0xabh/floatline` (scoped under the owner's npm account; the unscoped name `floatline` was also unclaimed on 2026-12-04) |
-| Status | Design approved 2026-12-04. No code written yet. |
+| Status | Design approved 2026-12-04. M0 (repository skeleton) done 2026-12-04, awaiting owner review. |
 | This file | The single source of truth. `CLAUDE.md` holds only the rules and a pointer here. |
 
 ---
@@ -42,6 +42,15 @@ Treasuries (DAOs, foundations, protocols, crypto-native companies) increasingly 
 | 2026-12-04 | Working name "Purser" chosen, then dropped the same day: an obscure nautical word that tells treasury leads and developers nothing about the job. |
 | 2026-12-04 | "Mandate" rejected: at least two crypto agent-treasury projects already use it. |
 | 2026-12-04 | **Name: Floatline.** "Float" is treasury language for operating cash; the policy's operating floor is the "line". Idle cash above the line goes into T-bill funds and comes back when the float drops below it. Package `@0xabh/floatline`; repo `0xabh/floatline`; CLI command `floatline`; MCP resources `floatline://…`. No clashing crypto, fintech or treasury project found on 2026-12-04. |
+| 2026-12-04 | **Runtime: Node 24** (owner choice; replaces Node 22 from 2026-12-03). `.nvmrc` = 24, `engines` `>=24`, `engine-strict`. `scripts/*.ts` run with Node's built-in type stripping (no tsx); the build is plain `tsc -p tsconfig.build.json` to `dist/` (no bundler). |
+| 2026-12-04 | **TypeScript pinned to 6.0.3**, not 7.x: typescript-eslint 8.74 (latest) supports TypeScript `<6.1`, and the type-aware lint rules enforce the no-`any` rule. Move to 7.x when typescript-eslint supports it. Dev dependencies are pinned to exact versions. |
+| 2026-12-04 | Repo bootstrap: a seed commit on `main` (handoff docs, LICENSE, README, `.gitignore`), then the M0 skeleton via PR so CI gates it. |
+| 2026-12-04 | `main` protection: PR required with 0 approvals (solo maintainer); required checks `check` and `gitleaks`, branch up to date; enforced for admins; linear history; no force-push or deletion. Squash-merge is the only merge method. |
+| 2026-12-04 | Commits use the GitHub noreply email (repo-local git config). |
+| 2026-12-04 | Pre-push hook is committed at `.githooks/pre-push` and enabled by the `prepare` script (`core.hooksPath`); no husky. It runs `npm run check`, then `gitleaks git` if installed. gitleaks is installed locally via Homebrew. |
+| 2026-12-04 | Hardening: GitHub Actions pinned to commit SHAs; `package.json` `"private": true` until M7; Dependabot weekly for npm and GitHub Actions. Workflow token permissions stay at GitHub's default (owner choice). |
+| 2026-12-04 | `scripts/check-secrets.ts` flags a bare 64-hex string only near a key-like word (`key`, `private`, `secret`, `signer`, `mnemonic`, `pk`), because tx hashes, safeTxHashes and storage slots share that shape. gitleaks (default rules) runs alongside it. |
+| 2026-12-04 | Runtime dependencies (`@modelcontextprotocol/sdk`, `viem`, `zod`) are added in the milestone that first uses them, not in M0. Prettier doesn't format `PROJECT.md` or `CLAUDE.md`. |
 
 ---
 
@@ -533,7 +542,7 @@ A `pre-push` hook runs it. CI must be green before merge.
 10. `eth_simulateV1` support (with transfer tracing) on Alchemy's free tier.
 11. Safe Transaction Service: current base URL per chain, API-key requirement and free tier, propose and delegate endpoints.
 12. MultiSendCallOnly address per Safe version, from the `safe-global/safe-deployments` package.
-13. GitHub authentication for pushes. The cloud chat session couldn't push. Claude Code runs on the owner's machine with their own git and `gh` login, so use that.
+13. ~~GitHub authentication for pushes.~~ Resolved 2026-12-04: Claude Code uses the owner's local `gh` login (`0xabh`, scopes `repo`, `workflow`).
 
 ---
 
